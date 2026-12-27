@@ -179,6 +179,22 @@ test("every homepage publishes a visible FAQ with matching structured data", asy
   }
 });
 
+test("localized homepages publish their own copy instead of interface fallbacks", async () => {
+  for (const locale of Object.keys(localeTags)) {
+    const { body } = await render(`/${locale}`);
+    const visible = htmlContent(body);
+    const headings = [...visible.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => match[1]);
+    assert.equal(new Set(headings).size, headings.length, `${locale}: section headings must be unique`);
+    const title = body.match(/<title>(.*?)<\/title>/)?.[1];
+    assert.ok(!headings.includes(title), `${locale}: the introduction needs its own heading`);
+    const intro = visible.match(/<div class="seo-intro">[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1];
+    const description = body.match(/<meta name="description" content="(.*?)"/)?.[1];
+    assert.ok(intro && description && intro !== description, `${locale}: the introduction must add to the description`);
+    const application = structuredNodes(body).find((node) => node["@type"] === "WebApplication");
+    assert.ok(application.keywords.length > 0, `${locale}: keywords`);
+  }
+});
+
 test("renders indexable SEO content on the English homepage", async () => {
   const { response, body } = await render("/en");
   assert.equal(response.status, 200);
