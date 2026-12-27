@@ -107,7 +107,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         toolSlug={rawTool}
         enableTargetSize={rawTool === "image-compressor" || rawTool === "image-converter" || rawTool === "compress-image-to-kb"}
         navigation={
-          <nav className="seo-breadcrumbs tool-breadcrumbs" aria-label={locale === "en" ? "Breadcrumb" : "面包屑导航"}>
+          <nav className="seo-breadcrumbs tool-breadcrumbs" aria-label={copy.breadcrumbLabel}>
             <a href={`/${locale}`}>PicLite</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{copy.name}</span>

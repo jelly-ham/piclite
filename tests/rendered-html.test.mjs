@@ -107,6 +107,29 @@ test("every sitemap URL serves indexable HTML with matching language, canonical 
   }
 });
 
+test("tool pages contain no Simplified Chinese copy outside the zh-cn locale", async () => {
+  // Characters used only in Simplified Chinese, so Japanese and Traditional Chinese pages can be checked too.
+  const simplifiedOnly = /[这个传处说转图压缩页览选择质账设备输导]/u;
+  const han = /\p{Script=Han}/u;
+  const usesHan = new Set(["zh-tw", "ja"]);
+  for (const locale of Object.keys(localeTags).filter((code) => code !== "zh-cn")) {
+    for (const slug of toolSlugs) {
+      const path = `/${locale}/${slug}`;
+      const { body } = await render(path);
+      // Language switchers intentionally show each language's own name.
+      const visible = htmlContent(body)
+        .replace(/<nav class="language-links"[\s\S]*?<\/nav>/g, "")
+        .replace(/<label class="language-control"[\s\S]*?<\/label>/g, "");
+      const structured = JSON.stringify(structuredNodes(body));
+      const pattern = usesHan.has(locale) ? simplifiedOnly : han;
+      for (const [source, text] of [["HTML", visible], ["structured data", structured]]) {
+        const index = text.search(pattern);
+        assert.equal(index, -1, `${path} ${source}: ${text.slice(Math.max(0, index - 40), index + 40)}`);
+      }
+    }
+  }
+});
+
 test("unknown locales and tools return 404 instead of indexable duplicate pages", async () => {
   for (const path of ["/xx", "/en/not-a-tool", "/zz/heic-to-jpg"]) {
     const { response, body } = await render(path);
