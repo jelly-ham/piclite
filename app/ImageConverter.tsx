@@ -830,7 +830,7 @@ export default function ImageConverter({
       <section className={`hero ${items.length ? "hero-compact" : ""}`}>
         <div className="eyebrow"><span aria-hidden="true">✦</span>{m.eyebrow}</div>
         <h1>{heading ?? <>{m.headline[0]}<em>{m.headline[1]}</em>{m.headline[2]}</>}</h1>
-        <p>{introduction ?? <>{m.heroLine1}<br className="desktop-break" />{m.heroLine2}</>}</p>
+        <p>{introduction ?? <>{m.heroLine1}{" "}<br className="desktop-break" />{m.heroLine2}</>}</p>
       </section>
 
       <input
