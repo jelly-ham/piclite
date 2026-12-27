@@ -1,4 +1,4 @@
-import { dictionaries, type Locale } from "./i18n";
+import { dictionaries, fill, type Locale } from "./i18n";
 import { GITHUB_URL, SITE_NAME, SITE_URL } from "./site";
 import { TOOL_GUIDES } from "./tool-guides";
 
@@ -66,6 +66,12 @@ export type ToolPageCopy = ToolIntent & {
   faqTitle: string;
   faq: SeoFaq[];
   relatedTitle: string;
+  guideTitle: string;
+  inputLabel: string;
+  outputLabel: string;
+  processingLabel: string;
+  processingBody: string;
+  breadcrumbLabel: string;
 };
 
 const ROOT_SEO_COPY: Partial<Record<Locale, RootSeoCopy>> = {
@@ -1595,6 +1601,13 @@ const LANDING_UI: Record<KeywordLocale, {
   deviceQuestion: string;
   deviceAnswer: string;
   relatedTitle: string;
+  guideTitle: string;
+  inputLabel: string;
+  outputLabel: string;
+  processingLabel: string;
+  processingBody: string;
+  breadcrumbLabel: string;
+  noUploadQuestion: string;
 }> = {
   en: {
     eyebrow: "Private, browser-based conversion",
@@ -1620,6 +1633,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "Does it work on phones and tablets?",
     deviceAnswer: "Yes. PicLite works in modern desktop and mobile browsers, and the conversion runs on the device.",
     relatedTitle: "More private conversion tools",
+    guideTitle: "What to know about {name}",
+    inputLabel: "Input",
+    outputLabel: "Output",
+    processingLabel: "Processing",
+    processingBody: "On your device; no file upload or account required",
+    breadcrumbLabel: "Breadcrumb",
+    noUploadQuestion: "Can I use this {name} without uploading a file?",
   },
   "zh-cn": {
     eyebrow: "私密、基于浏览器的格式转换",
@@ -1645,6 +1665,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "手机和平板可以使用吗？",
     deviceAnswer: "可以。PicLite 支持现代桌面和移动浏览器，转换在设备本地运行。",
     relatedTitle: "更多私密格式转换工具",
+    guideTitle: "{name}使用说明",
+    inputLabel: "输入",
+    outputLabel: "输出",
+    processingLabel: "处理方式",
+    processingBody: "设备本地处理，无需上传文件或注册账号",
+    breadcrumbLabel: "面包屑导航",
+    noUploadQuestion: "可以不上传文件使用这个{name}吗？",
   },
   ko: {
     eyebrow: "기기 안에서 처리되는 비공개 변환",
@@ -1670,6 +1697,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "휴대폰과 태블릿에서도 되나요?",
     deviceAnswer: "네. PicLite는 최신 데스크톱과 모바일 브라우저에서 동작하고 변환은 기기에서 실행됩니다.",
     relatedTitle: "더 많은 비공개 변환 도구",
+    guideTitle: "{name} 사용 안내",
+    inputLabel: "입력",
+    outputLabel: "출력",
+    processingLabel: "처리 방식",
+    processingBody: "기기에서 처리되며 파일 업로드나 계정이 필요하지 않습니다",
+    breadcrumbLabel: "탐색 경로",
+    noUploadQuestion: "파일을 업로드하지 않고 ‘{name}’ 도구를 사용할 수 있나요?",
   },
   es: {
     eyebrow: "Conversión privada en el navegador",
@@ -1695,6 +1729,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "¿Funciona en teléfonos y tabletas?",
     deviceAnswer: "Sí. PicLite funciona en navegadores modernos de escritorio y móviles, y la conversión se ejecuta en el dispositivo.",
     relatedTitle: "Más herramientas de conversión privadas",
+    guideTitle: "Guía de uso: {name}",
+    inputLabel: "Entrada",
+    outputLabel: "Salida",
+    processingLabel: "Procesamiento",
+    processingBody: "En tu dispositivo; sin subir archivos ni crear una cuenta",
+    breadcrumbLabel: "Ruta de navegación",
+    noUploadQuestion: "¿Puedo usar «{name}» sin subir archivos?",
   },
   pt: {
     eyebrow: "Conversão privada no navegador",
@@ -1720,6 +1761,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "Funciona em celulares e tablets?",
     deviceAnswer: "Sim. O PicLite funciona em navegadores modernos de desktop e celular, e a conversão roda no aparelho.",
     relatedTitle: "Mais ferramentas de conversão privadas",
+    guideTitle: "Guia de uso: {name}",
+    inputLabel: "Entrada",
+    outputLabel: "Saída",
+    processingLabel: "Processamento",
+    processingBody: "No seu aparelho; sem enviar arquivos nem criar conta",
+    breadcrumbLabel: "Trilha de navegação",
+    noUploadQuestion: "Posso usar “{name}” sem enviar arquivos?",
   },
   de: {
     eyebrow: "Private Konvertierung im Browser",
@@ -1745,6 +1793,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "Funktioniert es auf Handys und Tablets?",
     deviceAnswer: "Ja. PicLite läuft in modernen Desktop- und Mobilbrowsern, und die Konvertierung läuft auf dem Gerät.",
     relatedTitle: "Weitere private Konvertierungswerkzeuge",
+    guideTitle: "Gut zu wissen: {name}",
+    inputLabel: "Eingabe",
+    outputLabel: "Ausgabe",
+    processingLabel: "Verarbeitung",
+    processingBody: "Auf deinem Gerät; kein Datei-Upload und kein Konto erforderlich",
+    breadcrumbLabel: "Navigationspfad",
+    noUploadQuestion: "Kann ich „{name}“ nutzen, ohne eine Datei hochzuladen?",
   },
   fr: {
     eyebrow: "Conversion privée dans le navigateur",
@@ -1770,6 +1825,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "Fonctionne-t-il sur téléphone et tablette ?",
     deviceAnswer: "Oui. PicLite fonctionne sur les navigateurs modernes de bureau et mobiles, et la conversion s’exécute sur l’appareil.",
     relatedTitle: "Plus d’outils de conversion privés",
+    guideTitle: "À savoir : {name}",
+    inputLabel: "Entrée",
+    outputLabel: "Sortie",
+    processingLabel: "Traitement",
+    processingBody: "Sur votre appareil ; sans envoi de fichier ni compte",
+    breadcrumbLabel: "Fil d’Ariane",
+    noUploadQuestion: "Puis-je utiliser « {name} » sans envoyer de fichier ?",
   },
   "zh-tw": {
     eyebrow: "瀏覽器中的私密轉換",
@@ -1795,6 +1857,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "手機和平板也能用嗎？",
     deviceAnswer: "可以。PicLite 支援現代桌上型與行動瀏覽器，轉換在裝置上執行。",
     relatedTitle: "更多私密轉換工具",
+    guideTitle: "{name}使用說明",
+    inputLabel: "輸入",
+    outputLabel: "輸出",
+    processingLabel: "處理方式",
+    processingBody: "在裝置上處理，無需上傳檔案或註冊帳號",
+    breadcrumbLabel: "導覽路徑",
+    noUploadQuestion: "可以不上傳檔案就使用「{name}」嗎？",
   },
   ja: {
     eyebrow: "ブラウザ内で完結するプライベート変換",
@@ -1820,6 +1889,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "スマホやタブレットでも使えますか？",
     deviceAnswer: "はい。PicLiteは最新のデスクトップ・モバイルブラウザで動作し、変換は端末内で実行されます。",
     relatedTitle: "その他のプライベート変換ツール",
+    guideTitle: "使い方と注意点：{name}",
+    inputLabel: "入力",
+    outputLabel: "出力",
+    processingLabel: "処理方法",
+    processingBody: "端末内で処理。ファイルのアップロードやアカウントは不要です",
+    breadcrumbLabel: "パンくずリスト",
+    noUploadQuestion: "ファイルをアップロードせずに「{name}」を使えますか？",
   },
   ru: {
     eyebrow: "Приватная конвертация в браузере",
@@ -1845,6 +1921,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "Работает на телефонах и планшетах?",
     deviceAnswer: "Да. PicLite работает в современных браузерах на компьютерах и мобильных устройствах, конвертация выполняется на устройстве.",
     relatedTitle: "Другие приватные инструменты",
+    guideTitle: "Что важно знать: {name}",
+    inputLabel: "Входной формат",
+    outputLabel: "Выходной формат",
+    processingLabel: "Обработка",
+    processingBody: "На вашем устройстве; без загрузки файлов на сервер и без аккаунта",
+    breadcrumbLabel: "Навигационная цепочка",
+    noUploadQuestion: "Можно ли использовать «{name}» без загрузки файлов на сервер?",
   },
   ar: {
     eyebrow: "تحويل خاص داخل المتصفح",
@@ -1870,6 +1953,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "هل يعمل على الهواتف والأجهزة اللوحية؟",
     deviceAnswer: "نعم. يعمل PicLite في المتصفحات الحديثة على الحواسيب والهواتف ويجري التحويل على الجهاز.",
     relatedTitle: "أدوات تحويل خاصة أخرى",
+    guideTitle: "دليل الاستخدام: {name}",
+    inputLabel: "الإدخال",
+    outputLabel: "الإخراج",
+    processingLabel: "المعالجة",
+    processingBody: "على جهازك، دون رفع ملفات أو إنشاء حساب",
+    breadcrumbLabel: "مسار التنقل",
+    noUploadQuestion: "هل يمكنني استخدام «{name}» دون رفع أي ملف؟",
   },
   hi: {
     eyebrow: "ब्राउज़र में निजी कन्वर्ज़न",
@@ -1895,6 +1985,13 @@ const LANDING_UI: Record<KeywordLocale, {
     deviceQuestion: "क्या यह फ़ोन और टैबलेट पर चलता है?",
     deviceAnswer: "हाँ। PicLite आधुनिक डेस्कटॉप और मोबाइल ब्राउज़र में चलता है और कन्वर्ज़न डिवाइस पर होता है।",
     relatedTitle: "और निजी कन्वर्ज़न टूल",
+    guideTitle: "{name}: ज़रूरी जानकारी",
+    inputLabel: "इनपुट",
+    outputLabel: "आउटपुट",
+    processingLabel: "प्रोसेसिंग",
+    processingBody: "आपके डिवाइस पर; फ़ाइल अपलोड या अकाउंट की ज़रूरत नहीं",
+    breadcrumbLabel: "ब्रेडक्रंब नेविगेशन",
+    noUploadQuestion: "क्या मैं फ़ाइल अपलोड किए बिना “{name}” इस्तेमाल कर सकता/सकती हूँ?",
   },
 };
 
@@ -1909,6 +2006,8 @@ export function isToolSlug(value: string): value is ToolSlug {
 export function getToolPageCopy(locale: KeywordLocale, slug: ToolSlug): ToolPageCopy {
   const data = TOOL_INTENTS[slug][locale];
   const ui = LANDING_UI[locale];
+  // English names read as common nouns mid-sentence; other languages keep their own casing.
+  const name = locale === "en" ? data.name.toLowerCase() : data.name;
 
   return {
     ...data,
@@ -1933,16 +2032,19 @@ export function getToolPageCopy(locale: KeywordLocale, slug: ToolSlug): ToolPage
     faq: [
       ...TOOL_GUIDES[slug][locale].faq,
       {
-        question:
-          locale === "en"
-            ? `Can I use this ${data.name.toLowerCase()} without uploading a file?`
-            : `可以不上传文件使用这个${data.name}吗？`,
+        question: fill(ui.noUploadQuestion, { name }),
         answer: `${data.intro} ${ui.privateBody}`,
       },
       { question: ui.freeQuestion, answer: ui.freeAnswer },
       { question: ui.deviceQuestion, answer: ui.deviceAnswer },
     ],
     relatedTitle: ui.relatedTitle,
+    guideTitle: fill(ui.guideTitle, { name }),
+    inputLabel: ui.inputLabel,
+    outputLabel: ui.outputLabel,
+    processingLabel: ui.processingLabel,
+    processingBody: ui.processingBody,
+    breadcrumbLabel: ui.breadcrumbLabel,
   };
 }
 

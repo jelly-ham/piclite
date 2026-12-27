@@ -16,13 +16,13 @@ export default function ToolLanding({
       <article>
         <section className="seo-landing-section" aria-labelledby="landing-guide-title">
           <div className="seo-section-heading">
-            <h2 id="landing-guide-title">{locale === "en" ? `What to know about ${copy.name.toLowerCase()}` : `${copy.name}使用说明`}</h2>
+            <h2 id="landing-guide-title">{copy.guideTitle}</h2>
           </div>
           <p className="seo-proof">{guide.summary}</p>
           <dl className="tool-facts">
-            <div><dt>{locale === "en" ? "Input" : "输入"}</dt><dd>{copy.input}</dd></div>
-            <div><dt>{locale === "en" ? "Output" : "输出"}</dt><dd>{copy.output}</dd></div>
-            <div><dt>{locale === "en" ? "Processing" : "处理方式"}</dt><dd>{locale === "en" ? "On your device; no file upload or account required" : "设备本地处理，无需上传文件或注册账号"}</dd></div>
+            <div><dt>{copy.inputLabel}</dt><dd>{copy.input}</dd></div>
+            <div><dt>{copy.outputLabel}</dt><dd>{copy.output}</dd></div>
+            <div><dt>{copy.processingLabel}</dt><dd>{copy.processingBody}</dd></div>
           </dl>
           {guide.notes.map((note) => <p className="seo-proof" key={note}>{note}</p>)}
         </section>
